@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Stitch’s Grammar Adventure</title>
+<meta name="claude:search" content="A children’s English grammar game that teaches the Present Simple with a friendly blue alien mascot. Players learn with flip cards, play sentence-building and multiple-choice activities, earn stars and stickers, and finish a 20-question challenge. Looks like a pastel baby-blue and lavender learning app.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg1:#d9ecff;--bg2:#efe3ff;--card:#ffffff;--ink:#27325c;--soft:#5d6896;--pink:#ff8fb8;--lav:#9a7bff;--blue:#4aa3ff;--ok:#1fb67a;--bad:#ef5b7b;--line:#d6dcf5;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#161d3d;--bg2:#2a1f4d;--card:#222a55;--ink:#f1f3ff;--soft:#b5bde6;--line:#3b4580}}
+*{box-sizing:border-box}html,body{margin:0}
+body{font-family:'Baloo 2','Trebuchet MS','Comic Sans MS',system-ui,sans-serif;color:var(--ink);background:linear-gradient(160deg,var(--bg1),var(--bg2)) fixed;font-size:18px;min-height:100vh}
+.sky{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}.sky span{position:absolute;font-size:28px;opacity:.55;animation:fl 9s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-16px) rotate(8deg)}}
+#app{position:relative;z-index:1;max-width:980px;margin:0 auto;padding:14px}
+h1{font-size:clamp(28px,6vw,46px);margin:.1em 0;line-height:1.05;color:var(--lav)}h2{margin:.2em 0}
+.sub{color:var(--soft);margin:0 0 10px}
+.card{background:var(--card);border-radius:26px;padding:16px 18px;box-shadow:0 6px 0 var(--line);margin:12px 0}
+.btn{font:inherit;font-weight:800;font-size:1.05rem;border:0;border-radius:999px;padding:12px 22px;background:var(--blue);color:#fff;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.18);min-height:48px}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.18)}.btn.pk{background:var(--pink)}.btn.lv{background:var(--lav)}.btn.gr{background:var(--ok)}.btn.sm{padding:6px 14px;min-height:38px;font-size:.95rem}.btn.ghost{background:var(--card);color:var(--ink);box-shadow:0 3px 0 var(--line)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:4px solid var(--lav);outline-offset:2px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.stat{text-align:center;background:var(--card);border-radius:20px;padding:10px;box-shadow:0 4px 0 var(--line)}.stat b{display:block;font-size:1.7rem;color:var(--blue)}
+.bar{height:18px;background:var(--line);border-radius:99px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--pink),var(--lav),var(--blue));border-radius:99px;transition:width .7s cubic-bezier(.3,1.4,.5,1)}
+.world{cursor:pointer;text-align:center;border:4px solid transparent;font:inherit;color:var(--ink);width:100%}.world:hover{transform:translateY(-3px)}.world.lock{opacity:.55}
+.world .em{font-size:44px}
+.top{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.chip{background:var(--card);border-radius:99px;padding:4px 14px;font-weight:700;box-shadow:0 3px 0 var(--line)}
+.tabs{display:flex;gap:8px;margin:8px 0}
+.fc{background:var(--card);border-radius:22px;padding:14px 16px;box-shadow:0 5px 0 var(--line);cursor:pointer;border:3px dashed var(--lav);margin:10px 0;animation:pop .35s}
+.fc.seen{border-style:solid;border-color:var(--ok)}.fc .back{display:none}.fc.flip .back{display:block}.fc.flip .front small{display:none}
+@keyframes pop{from{transform:scale(.94);opacity:.4}}
+.ar{direction:rtl;text-align:right;font-family:'Segoe UI',Tahoma,system-ui,sans-serif;font-size:1.15rem;color:var(--lav);margin:6px 0}
+.ex{display:flex;align-items:center;gap:8px;background:var(--bg1);border-radius:14px;padding:4px 12px;margin:5px 0}
+.spk{border:0;background:var(--pink);color:#fff;border-radius:50%;width:38px;height:38px;font-size:18px;cursor:pointer;flex:none}
+b.h{color:var(--pink)}.front b{color:var(--lav)}
+.cmp{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center;font-size:1.3rem;font-weight:800}.cmp div{background:var(--bg1);padding:8px 16px;border-radius:16px}
+.q{font-size:1.5rem;font-weight:800;text-align:center;transition:background .3s}.reading{background:#fff3b8!important;color:#333}
+.reader{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:8px 0}
+.opts{display:grid;gap:10px;margin:10px 0}.opt{font:inherit;font-weight:800;font-size:1.25rem;border:3px solid var(--line);background:var(--card);color:var(--ink);border-radius:18px;padding:12px;cursor:pointer;min-height:54px}
+.opt:hover:not([disabled]){border-color:var(--lav)}.opt.good{background:var(--ok);color:#fff;border-color:var(--ok)}.opt.wrong{background:var(--bad);color:#fff;border-color:var(--bad);animation:shk .4s}
+@keyframes shk{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.tiles{display:flex;gap:8px;flex-wrap:wrap;min-height:58px;padding:8px;border-radius:16px}.ans{background:var(--bg1);border:3px dashed var(--lav)}
+.tile{font:inherit;font-weight:800;font-size:1.2rem;border:0;border-radius:14px;background:var(--lav);color:#fff;padding:8px 16px;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.2)}
+.fb{border-radius:18px;padding:10px 14px;margin:8px 0;font-weight:700}.fb.good{background:#d3f6e7;color:#0a5a3b}.fb.bad{background:#ffdce5;color:#7a1630}
+.mas{width:110px;height:110px;display:block;margin:0 auto}.mas.cheer{animation:bnc .7s 2}.mas.sad{animation:shk .5s}
+@keyframes bnc{50%{transform:translateY(-22px) rotate(-6deg)}}
+.food{font-size:42px;text-align:center;height:50px}.food.go{animation:eat .8s forwards}@keyframes eat{to{transform:translateY(40px) scale(.2);opacity:0}}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--lav);color:#fff;padding:10px 20px;border-radius:99px;font-weight:800;z-index:50;box-shadow:0 5px 14px rgba(0,0,0,.25);max-width:90vw;text-align:center}
+.cf{position:fixed;top:-30px;font-size:26px;z-index:60;pointer-events:none;animation:cfa 2.6s linear forwards}@keyframes cfa{to{transform:translateY(110vh) rotate(540deg)}}
+.modal{position:fixed;inset:0;background:rgba(20,20,50,.55);display:flex;align-items:center;justify-content:center;z-index:70;padding:20px}
+.stk{font-size:34px;display:inline-block;margin:3px}.stk.off{filter:grayscale(1);opacity:.25}
+input[type=text]{font:inherit;font-size:1.1rem;border:3px solid var(--line);border-radius:14px;padding:8px 12px;background:var(--card);color:var(--ink);width:min(260px,100%)}
+.cert{border:5px double var(--lav);text-align:center;border-radius:20px;padding:12px;margin-top:8px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="sky" aria-hidden="true"><span style="left:6%;top:12%">☁️</span><span style="left:80%;top:8%">⭐</span><span style="left:90%;top:55%">🌺</span><span style="left:3%;top:70%">✨</span><span style="left:50%;top:92%">💗</span><span style="left:30%;top:4%">🌴</span></div>
+<div id="app"></div>
+<script>
+const $=s=>document.querySelector(s),rnd=a=>a[Math.floor(Math.random()*a.length)];
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const def=()=>({name:'',pts:0,stars:0,ok:0,tot:0,done:{},learned:{},ach:{},ult:0,sound:true,streak:0});
+let S=(()=>{try{const r=localStorage.getItem('sga1');if(r)return Object.assign(def(),JSON.parse(r))}catch(e){}return def()})();
+const save=()=>{try{localStorage.setItem('sga1',JSON.stringify(S))}catch(e){}};
+const LV=[['Grammar Explorer',0],['Verb Superstar',100],['Grammar Detective',250],['Sentence Master',450],['Present Simple Champion',700]];
+const lvl=p=>{let i=0;LV.forEach((l,k)=>{if(p>=l[1])i=k});return i};
+const ACH={first:'First correct answer ⭐',str5:'5 in a row 🔥',w0:'Affirmative world done 💗',w1:'Negative world done 💜',w2:'Questions world done 💙',ult:'Ultimate Challenge finished 🏆',champ:'Grammar Champion 👑'};
+const STK=['💙','⭐','🌺','💗','🌈','🐚','🦋','🌴','👽','🎀'];
+const CHEER=['Amazing!','You’re a Grammar Star!','Stitch is proud of you!','Fantastic work!','You’re getting better!','You did it!'];
+/* sound */
+let AC;const beep=(f,d=.15,t=0)=>{if(!S.sound)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;g.gain.value=.08;o.connect(g);g.connect(AC.destination);o.start(AC.currentTime+t);o.stop(AC.currentTime+t+d)}catch(e){}};
+const sfx={ok:()=>{beep(660);beep(880,.2,.12)},no:()=>beep(200,.3),win:()=>[523,659,784,1047].forEach((f,i)=>beep(f,.2,i*.12)),star:()=>beep(1200,.12)};
+/* voice */
+let cur=null;
+function say(t,el){if(!('speechSynthesis' in window))return toast('Voice is not available on this device.');speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/<[^>]+>/g,'').replace(/___/g,'blank').replace(/→/g,'becomes'));u.lang='en-US';u.rate=.85;u.pitch=1.15;const v=(speechSynthesis.getVoices()||[]).find(v=>/^en/i.test(v.lang)&&/female|samantha|zira|google us/i.test(v.name));if(v)u.voice=v;cur={t,el};document.querySelectorAll('.reading').forEach(e=>e.classList.remove('reading'));if(el)el.classList.add('reading');u.onend=u.onerror=()=>{el&&el.classList.remove('reading')};speechSynthesis.speak(u)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b){e.stopPropagation();say(b.dataset.say,b.closest('.ex'))}},true);
+function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2600)}
+function confetti(){sfx.win();for(let i=0;i<40;i++){const s=document.createElement('span');s.className='cf';s.textContent=rnd(['⭐','💗','🌺','✨','💙','💜']);s.style.left=Math.random()*100+'vw';s.style.animationDelay=Math.random()*.8+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),3600)}}
+const mascot=c=>`<svg class="mas ${c||''}" viewBox="0 0 120 120" role="img" aria-label="Friendly blue alien"><ellipse cx="22" cy="42" rx="14" ry="32" fill="#4f9fe0" transform="rotate(-28 22 42)"/><ellipse cx="98" cy="42" rx="14" ry="32" fill="#4f9fe0" transform="rotate(28 98 42)"/><ellipse cx="24" cy="44" rx="7" ry="20" fill="#ff9fc4" transform="rotate(-28 24 44)"/><ellipse cx="96" cy="44" rx="7" ry="20" fill="#ff9fc4" transform="rotate(28 96 44)"/><circle cx="60" cy="68" r="42" fill="#6bb8f5"/><ellipse cx="60" cy="86" rx="24" ry="16" fill="#a9d9fb"/><ellipse cx="42" cy="60" rx="10" ry="14" fill="#1b1f45"/><ellipse cx="78" cy="60" rx="10" ry="14" fill="#1b1f45"/><circle cx="45" cy="55" r="4" fill="#fff"/><circle cx="81" cy="55" r="4" fill="#fff"/><ellipse cx="60" cy="76" rx="8" ry="5" fill="#1b1f45"/><path d="M44 88 Q60 ${c==='sad'?'86':'102'} 76 88" stroke="#1b1f45" stroke-width="3" fill="${c==='cheer'?'#ff6f9c':'none'}" stroke-linecap="round"/></svg>`;
+/* ---------- content ---------- */
+const hl=s=>s;
+const L=[
+{intro:'We use the Present Simple for daily routines, habits, facts and things that happen regularly.',ar:'نستخدم المضارع البسيط للحديث عن الروتين اليومي والعادات والحقائق.',cmp:['I play.','She plays.'],cards:[
+['<b>I / You / We / They</b> + base verb','مع I / You / We / They نستخدم الفعل كما هو بدون أي إضافة.',['I play tennis.','They go to school.','We watch TV.']],
+['<b>He / She / It</b> + verb + <b>s / es / ies</b>','مع He / She / It نضيف s أو es أو ies إلى الفعل.',['She plays tennis.','He watches TV.','My mother studies English.']],
+['Most verbs: add <b>s</b>','معظم الأفعال: نضيف s فقط.',['play → plays','eat → eats']],
+['Ending in ch, sh, ss, x, o: add <b>es</b>','الأفعال المنتهية بـ ch, sh, ss, x, o نضيف لها es.',['watch → watches','wash → washes','miss → misses','fix → fixes','go → goes']],
+['Consonant + y: change y to <b>ies</b>','إذا انتهى الفعل بحرف ساكن + y نحذف y ونضيف ies.',['study → studies','cry → cries']],
+['Vowel + y: add <b>s</b>','إذا انتهى الفعل بحرف علة + y نضيف s فقط.',['play → plays','enjoy → enjoys']]]},
+{intro:'We use DON’T and DOESN’T to make negative sentences.',ar:'نستخدم don’t و doesn’t لعمل جملة منفية.',cmp:['She plays.','She doesn’t play.'],cards:[
+['<b>I / You / We / They</b> + <b>don’t</b> + base verb','مع I / You / We / They نستخدم don’t ثم الفعل الأساسي.',['I don’t like coffee.','They don’t play football.','We don’t watch TV.']],
+['<b>He / She / It</b> + <b>doesn’t</b> + base verb','مع He / She / It نستخدم doesn’t ثم الفعل الأساسي.',['She doesn’t like coffee.','He doesn’t play football.','My sister doesn’t watch TV.']],
+['After <b>doesn’t</b> the verb goes back to base form: no s!','بعد doesn’t يرجع الفعل إلى شكله الأساسي بدون s.',['She plays. → She doesn’t play.','He goes. → He doesn’t go.']],
+['<b>don’t</b> or <b>doesn’t</b>?','نستخدم don’t مع I / You / We / They و doesn’t مع He / She / It.',['I don’t swim.','The cat doesn’t swim.']]]},
+{intro:'We ask questions with DO and DOES.',ar:'نسأل باستخدام Do و Does.',cmp:['She plays tennis.','Does she play tennis?'],cards:[
+['<b>Do</b> + I / you / we / they + base verb …?','نستخدم Do مع I / you / we / they ثم الفعل الأساسي.',['Do you like pizza?','Do they play tennis?']],
+['<b>Does</b> + he / she / it + base verb …?','نستخدم Does مع he / she / it ثم الفعل الأساسي.',['Does she speak English?','Does he go to school?']],
+['After <b>Does</b> use the base verb, not a verb with s!','بعد Does نستخدم الفعل الأساسي وليس فعلاً ينتهي بـ s.',['Does she play tennis?','Does he go to school?']],
+['Short answers: <b>Yes, I do. / No, I don’t.</b>','الإجابات القصيرة مع I / you / we / they: do أو don’t.',['Yes, I do.','No, I don’t.']],
+['Short answers: <b>Yes, she does. / No, she doesn’t.</b>','الإجابات القصيرة مع he / she / it: does أو doesn’t.',['Yes, she does.','No, she doesn’t.']]]}];
+const mc=(q,o,a,e)=>({q,o,a,e});const bd=(p,w,e)=>({p,w,e});
+const W=[
+{name:'Affirmative Sentences',em:'💗',acts:[
+{t:'Choose the Correct Verb',k:'mc',items:[mc('She ___ to school every day.',['go','goes','going'],1,'She is he/she/it, so we add es to go: goes.'),mc('They ___ football on Fridays.',['play','plays','playing'],0,'They takes the base verb: play.'),mc('My mother ___ English.',['studys','studies','study'],1,'Consonant + y: change y to ies: studies.'),mc('He ___ TV after dinner.',['watchs','watches','watching'],1,'Verbs ending in ch add es: watches.')]},
+{t:'Sentence Builder',k:'build',items:[bd('Build the sentence.','She plays tennis every day.','She is he/she/it, so play becomes plays.'),bd('Build the sentence.','They go to school by bus.','They takes the base verb: go.'),bd('Build the sentence.','My father fixes cars.','Verbs ending in x add es: fixes.'),bd('Build the sentence.','We watch TV in the evening.','We takes the base verb: watch.')]},
+{t:'Feed Stitch!',k:'feed',items:[mc('My father ___ coffee.',['drink','drinks','drinking'],1,'My father = he, so add s: drinks.'),mc('The cat ___ fish.',['eat','eats','eating'],1,'The cat = it, so add s: eats.'),mc('We ___ apples.',['eat','eats','eating'],0,'We takes the base verb: eat.'),mc('Maya ___ her teeth every morning.',['brush','brushes','brushing'],1,'Verbs ending in sh add es: brushes.')]},
+{t:'Find the Mistake',k:'mc',fix:1,items:[mc('Which is correct? “She play tennis.”',['She plays tennis.','She playing tennis.','They plays tennis.'],0,'She needs s: plays.'),mc('Which is correct? “He go to school.”',['He gos to school.','He goes to school.','He going to school.'],1,'Go ends in o, so add es: goes.'),mc('Which is correct? “My sister studys English.”',['My sister studyes English.','My sister studys English.','My sister studies English.'],2,'Consonant + y: change y to ies.'),mc('Which is correct? “He washs the car.”',['He washes the car.','He wash the car.','He washing the car.'],0,'Verbs ending in sh add es: washes.')]}]},
+{name:'Negative Sentences',em:'💜',acts:[
+{t:'Don’t or Doesn’t?',k:'mc',items:[mc('My sister ___ like milk.',['don’t','doesn’t'],1,'My sister = she, so use doesn’t.'),mc('They ___ play chess.',['don’t','doesn’t'],0,'They uses don’t.'),mc('I ___ watch TV in the morning.',['don’t','doesn’t'],0,'I uses don’t.'),mc('The dog ___ like baths.',['don’t','doesn’t'],1,'The dog = it, so use doesn’t.')]},
+{t:'Make It Negative',k:'build',items:[bd('Make it negative: He plays football.','He doesn’t play football.','After doesn’t, use the base verb: play.'),bd('Make it negative: They watch TV.','They don’t watch TV.','They uses don’t + base verb.'),bd('Make it negative: She likes coffee.','She doesn’t like coffee.','After doesn’t, likes becomes like.'),bd('Make it negative: We go to school on Sunday.','We don’t go to school on Sunday.','We uses don’t + base verb.')]},
+{t:'Complete the Sentence',k:'mc',items:[mc('They ___ watch TV in the morning.',['don’t','doesn’t','not'],0,'They uses don’t.'),mc('She doesn’t ___ chocolate.',['like','likes','liking'],0,'After doesn’t, use the base verb: like.'),mc('We don’t ___ to school on Friday.',['go','goes','going'],0,'After don’t, use the base verb: go.'),mc('My brother doesn’t ___ tennis.',['play','plays','playing'],0,'After doesn’t, use the base verb: play.')]},
+{t:'Grammar Detective',k:'mc',items:[mc('Fix it: “She doesn’t likes chocolate.”',['She doesn’t like chocolate.','She don’t likes chocolate.','She doesn’t liking chocolate.'],0,'After doesn’t, the verb has no s.'),mc('Fix it: “He don’t play tennis.”',['He don’t plays tennis.','He doesn’t play tennis.','He doesn’t plays tennis.'],1,'He needs doesn’t, and the verb stays base.'),mc('Fix it: “They doesn’t watch TV.”',['They don’t watch TV.','They doesn’t watches TV.','They don’t watches TV.'],0,'They needs don’t.'),mc('Fix it: “My mom doesn’t goes out.”',['My mom don’t go out.','My mom doesn’t goes out.','My mom doesn’t go out.'],2,'After doesn’t use go, not goes.')]}]},
+{name:'Questions',em:'💙',acts:[
+{t:'Do or Does?',k:'mc',items:[mc('___ your brother play football?',['Do','Does'],1,'Your brother = he, so use Does.'),mc('___ they like pizza?',['Do','Does'],0,'They uses Do.'),mc('___ you speak English?',['Do','Does'],0,'You uses Do.'),mc('___ she go to school by bus?',['Do','Does'],1,'She uses Does.')]},
+{t:'Build a Question',k:'build',items:[bd('Build the question.','Does she speak English?','Does + she + base verb.'),bd('Build the question.','Do they play tennis?','Do + they + base verb.'),bd('Build the question.','Do you like pizza?','Do + you + base verb.'),bd('Build the question.','Does he go to school?','Does + he + base verb (go, not goes).')]},
+{t:'Short Answers',k:'mc',items:[mc('Does she like cats?',['Yes, she do.','Yes, she does.','Yes, she is.'],1,'Answer with the same helper: does.'),mc('Do you play tennis?',['Yes, I do.','Yes, I does.','Yes, I am.'],0,'I uses do.'),mc('Does he watch TV? (No)',['No, he don’t.','No, he doesn’t.','No, he isn’t.'],1,'He uses doesn’t.'),mc('Do they like fish? (No)',['No, they don’t.','No, they doesn’t.','No, they aren’t.'],0,'They uses don’t.')]},
+{t:'Ask Stitch!',k:'mc',items:[mc('Does Stitch ___ pizza?',['like','likes','liking'],0,'After Does use the base verb: like.'),mc('Do Stitch and Pip ___ games?',['play','plays','playing'],0,'After Do use the base verb: play.'),mc('___ Pip eat fruit?',['Do','Does'],1,'Pip = he/she/it, so use Does.'),mc('___ Stitch and Pip live on a beach?',['Do','Does'],0,'Stitch and Pip = they, so use Do.')]}]}];
+/* generator (built-in, no API needed) */
+const VB=[['play','plays','tennis'],['watch','watches','TV'],['study','studies','English'],['go','goes','to school'],['like','likes','pizza'],['eat','eats','fruit'],['wash','washes','the car'],['fix','fixes','bikes'],['drink','drinks','milk'],['read','reads','books'],['speak','speaks','English'],['miss','misses','the bus']];
+const PL=['I','You','We','They','My friends'],SG=['She','He','My mother','The cat','Pip'];
+const ing=v=>v.endsWith('e')&&!v.endsWith('ee')?v.slice(0,-1)+'ing':v+'ing';
+const lc=s=>s==='I'||s==='Pip'?s:s[0].toLowerCase()+s.slice(1);
+function gen(type,n){const out=[];for(let i=0;i<n;i++){const t=type==='mix'?rnd(['aff','neg','q']):type,v=rnd(VB),sg=Math.random()<.5,s=rnd(sg?SG:PL);
+let it;if(t==='aff'){const o=[v[0],v[1],ing(v[0])];it={q:`${s} ___ ${v[2]}.`,o,a:sg?1:0,e:sg?`${s} is he/she/it, so the verb ends with s/es/ies: ${v[1]}.`:`${s} takes the base verb: ${v[0]}.`}}
+else if(t==='neg'){it={q:`${s} ___ ${v[0]} ${v[2]}.`,o:['don’t','doesn’t','not'],a:sg?1:0,e:sg?`${s} is he/she/it, so use doesn’t + base verb.`:`${s} takes don’t + base verb.`}}
+else{it={q:`___ ${lc(s)} ${v[0]} ${v[2]}?`,o:['Do','Does','Is'],a:sg?1:0,e:sg?`${s} is he/she/it, so use Does + base verb.`:`${s} takes Do + base verb.`}}
+out.push(it)}return out}
+/* ---------- state helpers ---------- */
+const flat=()=>W.flatMap((w,wi)=>w.acts.map((a,ai)=>[wi,ai]));
+const doneCount=()=>Object.keys(S.done).length,worldDone=w=>[0,1,2,3].every(a=>S.done[w+'-'+a]),allDone=()=>[0,1,2].every(worldDone);
+function award(c){S.tot++;const L0=lvl(S.pts);if(c){S.ok++;S.streak++;S.pts+=10+(S.streak>=3?5:0);if(S.streak>=3)toast('Streak bonus +5! 🔥');unlock('first');if(S.streak>=5)unlock('str5')}else S.streak=0;if(lvl(S.pts)>L0){sfx.win();toast('Level up! '+LV[lvl(S.pts)][0]+' 🎉')}save()}
+function unlock(k){if(!S.ach[k]){S.ach[k]=1;toast('Achievement: '+ACH[k]);save()}}
+/* ---------- engine ---------- */
+function engine(o){let i=0,sc=0,miss=[],tick,t0=Date.now();const items=o.items;
+const stop=()=>clearInterval(tick);
+function show(){const it=items[i],isB=!!it.w;let h=`<div class="top"><button class="btn sm ghost" id="bk">← Back</button><span class="chip">${o.title}</span><span class="chip">Question ${i+1} of ${items.length}</span><span class="chip">⭐ ${S.pts} pts</span>${o.timer?'<span class="chip" id="tm">⏱ 0:00</span>':''}</div><div class="bar"><i style="width:${i/items.length*100}%"></i></div><div class="card">`;
+if(o.kind==='feed')h+=`<div class="food" id="fd">${rnd(['🍎','🍌','🍓','🍪'])}</div>`;
+h+=`<div id="mz">${mascot()}</div><div class="q" id="qb">${isB?it.p:it.q}</div><div class="reader"><button class="btn sm pk" id="r1" aria-label="Listen to the question">🔊 Listen</button><button class="btn sm ghost" id="r2">⏸ Pause / play</button><button class="btn sm ghost" id="r3">🔁 Replay</button>${isB?'':'<button class="btn sm ghost" id="r4">👂 Read answers</button>'}</div>`;
+let opts;if(isB){const ws=it.w.split(' ');let b=ws.slice().map((w,k)=>k),tries=0;do{b=shuf(b)}while(b.every((x,k)=>x===k)&&tries++<9);it._b=b;it._a=[];h+=`<div class="tiles ans" id="an"></div><div class="tiles" id="bn"></div><button class="btn gr" id="ck">Check ✓</button><button class="btn ghost sm" id="rs">Start again</button>`}
+else{opts=shuf(it.o.map((t,k)=>[t,k===it.a]));h+=`<div class="opts">${opts.map((p,k)=>`<button class="opt" data-k="${k}">${'ABC'[k]}. ${p[0]}</button>`).join('')}</div>`}
+h+=`<div id="fb"></div></div>`;$('#app').innerHTML=h;
+const qt=()=>isB?(it.p+' '):it.q;
+$('#bk').onclick=()=>{stop();speechSynthesis.cancel&&speechSynthesis.cancel();o.back()};
+$('#r1').onclick=()=>say(qt(),$('#qb'));$('#r3').onclick=()=>cur?say(cur.t,$('#qb')):say(qt(),$('#qb'));
+$('#r2').onclick=()=>{if(!('speechSynthesis' in window))return;speechSynthesis.paused?speechSynthesis.resume():speechSynthesis.pause()};
+if($('#r4'))$('#r4').onclick=()=>say(opts.map((p,k)=>'ABC'[k]+'. '+p[0]).join('. '),$('#qb'));
+if(o.timer){const el=$('#tm');tick=setInterval(()=>{const s=Math.round((Date.now()-t0)/1000);if(el)el.textContent='⏱ '+Math.floor(s/60)+':'+String(s%60).padStart(2,'0')},1000)}
+function finish(c,why,txt){award(c);if(c){sc++;sfx.ok()}else{sfx.no();miss.push({t:txt,e:it.e||why})}
+$('#mz').innerHTML=mascot(c?'cheer':'sad');if(o.kind==='feed'&&c)$('#fd').classList.add('go');
+$('#fb').innerHTML=`<div class="fb ${c?'good':'bad'}">${c?'✅ '+rnd(CHEER):'❌ Not quite. Correct: '+txt}<br>${it.e}</div><button class="btn" id="nx">${i+1<items.length?'Next question':'See results'}</button>`;
+if(!c)speechSynthesis.cancel&&0;$('#nx').onclick=()=>{i++;if(i<items.length)show();else{stop();o.onEnd({sc,n:items.length,miss,secs:Math.round((Date.now()-t0)/1000)})}};$('#nx').focus()}
+if(isB){const ws=it.w.split(' ');const draw=()=>{$('#an').innerHTML=it._a.map(k=>`<button class="tile" data-a="${k}">${ws[k]}</button>`).join('');$('#bn').innerHTML=it._b.map(k=>`<button class="tile" style="background:var(--pink)" data-b="${k}">${ws[k]}</button>`).join('');
+$('#an').querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const k=+b.dataset.a;it._a=it._a.filter(x=>x!==k);it._b.push(k);draw()});
+$('#bn').querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{const k=+b.dataset.b;it._b=it._b.filter(x=>x!==k);it._a.push(k);draw()})};draw();
+$('#rs').onclick=()=>{it._b=it._b.concat(it._a);it._a=[];draw()};
+$('#ck').onclick=()=>{if(it._a.length<ws.length)return toast('Use all the word cards first!');const ans=it._a.map(k=>ws[k]).join(' ');$('#ck').disabled=true;$('#rs').disabled=true;document.querySelectorAll('.tile').forEach(t=>t.disabled=true);finish(ans===it.w,'',it.w)}}
+else document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const p=opts[+b.dataset.k];document.querySelectorAll('.opt').forEach((x,k)=>{x.disabled=true;if(opts[k][1])x.classList.add('good')});if(!p[1])b.classList.add('wrong');finish(p[1],'',it.q.includes('___')?it.q.replace('___',it.o[it.a]):it.o[it.a])});
+setTimeout(()=>{const q=$('#qb');q&&q.scrollIntoView&&0},0)}
+show()}
+/* ---------- screens ---------- */
+const app=h=>{$('#app').innerHTML=h;window.scrollTo(0,0)};
+function home(){const l=lvl(S.pts),nx=LV[l+1],pct=nx?(S.pts-LV[l][1])/(nx[1]-LV[l][1])*100:100;
+const prog=Math.round((Object.keys(S.learned).length+doneCount()+(S.ult?1:0))/16*100),acc=S.tot?Math.round(S.ok/S.tot*100):0;
+app(`<h1>Stitch’s Grammar Adventure!</h1><p class="sub">Let’s Master the Present Simple!</p>
+<div class="card"><div class="top">${mascot()}<div style="flex:1;min-width:200px"><label>Your name: <input type="text" id="nm" maxlength="20" value="${S.name.replace(/"/g,'')}" placeholder="Type your name"></label><h2>${S.name||'Explorer'} · ${LV[l][0]}</h2>
+<div class="bar"><i style="width:${pct}%"></i></div><small>${nx?(nx[1]-S.pts)+' points to '+nx[0]:'Top level reached!'}</small></div></div>
+<div class="grid" style="margin-top:10px"><div class="stat"><b>⭐ ${S.stars}</b>Stars</div><div class="stat"><b>${S.pts}</b>Points</div><div class="stat"><b>${doneCount()}/12</b>Activities</div><div class="stat"><b>${acc}%</b>Accuracy</div></div>
+<p><b>Learning progress: ${prog}%</b></p><div class="bar"><i style="width:${prog}%"></i></div></div>
+<div class="grid">${W.map((w,i)=>{const d=[0,1,2,3].filter(a=>S.done[i+'-'+a]).length;return `<button class="card world" data-w="${i}"><div class="em">${w.em}</div><h2>${w.name}</h2><div>${S.learned[i]?'Learn ✅':'Learn first 📖'} · Play ${d}/4</div></button>`}).join('')}</div>
+<button class="card world ${allDone()?'':'lock'}" id="ult"><div class="em">🏆</div><h2>Stitch’s Ultimate Grammar Challenge!</h2><div>${allDone()?(S.ult?'Best score: '+S.ult+'/20':'20 mixed questions — go!'):'🔒 Finish all three worlds to unlock'}</div></button>
+<div class="card"><h2>🎲 Question Maker</h2><p class="sub">Make brand-new practice questions (built into the game, no internet needed).</p><div class="top">${[['aff','Affirmative'],['neg','Negative'],['q','Questions'],['mix','Mixed']].map(g=>`<button class="btn lv sm" data-g="${g[0]}">${g[1]}</button>`).join('')}</div></div>
+<div class="card"><h2>🎁 Stitch’s Reward Collection</h2>${STK.map((s,i)=>`<span class="stk ${S.stars>=(i+1)*2?'':'off'}" title="${(i+1)*2} stars">${s}</span>`).join('')}<p class="sub">Unlock a new sticker every 2 stars.</p>
+<h2>🏅 Achievements</h2>${Object.keys(ACH).map(k=>`<div>${S.ach[k]?'✅':'🔒'} ${ACH[k]}</div>`).join('')}${S.ult>=18?`<div class="cert"><h2>🎓 Certificate of Excellence</h2>${S.name||'Explorer'} is a Present Simple Champion!</div>`:''}</div>
+<div class="top"><button class="btn ghost sm" id="snd">${S.sound?'🔊 Sound on':'🔇 Sound off'}</button><button class="btn ghost sm" id="rst">Reset progress</button></div>`);
+$('#nm').onchange=e=>{S.name=e.target.value.trim();save();home()};
+document.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>world(+b.dataset.w,S.learned[+b.dataset.w]?'play':'learn'));
+$('#ult').onclick=()=>allDone()?ultimate():toast('Finish all three worlds first!');
+document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>maker(b.dataset.g));
+$('#snd').onclick=()=>{S.sound=!S.sound;save();home()};
+$('#rst').onclick=()=>{const m=document.createElement('div');m.className='modal';m.innerHTML='<div class="card"><h2>Reset all progress?</h2><p>Your stars, points and rewards will be erased.</p><button class="btn pk" id="y">Yes, reset</button> <button class="btn ghost" id="n">Keep my progress</button></div>';document.body.appendChild(m);$('#n').onclick=()=>m.remove();$('#y').onclick=()=>{S=def();save();m.remove();home();toast('Progress reset')}}}
+function world(w,tab){const d=W[w];let h=`<div class="top"><button class="btn sm ghost" id="hm">← Home</button></div><h1>${d.em} ${d.name}</h1><div class="tabs"><button class="btn ${tab==='learn'?'':'ghost'}" id="tl">📖 LEARN</button><button class="btn ${tab==='play'?'lv':'ghost'}" id="tp">🎮 PLAY ${S.learned[w]?'':'🔒'}</button></div>`;
+if(tab==='learn'){const c=L[w];h+=`<div class="card"><p><b>${c.intro}</b> <button class="spk" data-say="${c.intro}">🔊</button></p><p class="ar">${c.ar}</p><div class="cmp"><div>${c.cmp[0]}</div><span>➜</span><div style="background:#ffe3ef;color:#333">${c.cmp[1]}</div><button class="spk" data-say="${c.cmp[0]} ${c.cmp[1]}">🔊</button></div></div><p class="sub">Tap every card to flip it. <b id="cnt"></b></p>`;
+h+=c.cards.map((k,i)=>`<div class="fc" tabindex="0" role="button" data-i="${i}"><div class="front">${k[0]}<br><small>👆 Tap to flip</small></div><div class="back"><div>${k[0]}</div><p class="ar">${k[1]}</p>${k[2].map(e=>`<div class="ex"><span>${e}</span><button class="spk" data-say="${e}" aria-label="Listen">🔊</button></div>`).join('')}</div></div>`).join('')+`<button class="btn gr" id="go" disabled>Unlock the games! 🔓</button>`;}
+else h+=S.learned[w]?`<div class="grid">${d.acts.map((a,i)=>`<button class="card world" data-a="${i}"><div class="em">${['✏️','🧩','🍎','🔍'][i]}</div><h2>${a.t}</h2><div>${S.done[w+'-'+i]?'✅ Done':'Play'}</div></button>`).join('')}</div>`:`<div class="card">🔒 Finish LEARN first to unlock the games.</div>`;
+app(h);$('#hm').onclick=home;$('#tl').onclick=()=>world(w,'learn');$('#tp').onclick=()=>S.learned[w]?world(w,'play'):toast('Flip all the cards in LEARN first!');
+if(tab==='learn'){const seen=new Set(S.learned[w]?L[w].cards.map((x,i)=>i):[]),n=L[w].cards.length,upd=()=>{$('#cnt').textContent=seen.size+'/'+n+' flipped';$('#go').disabled=seen.size<n};
+document.querySelectorAll('.fc').forEach(c=>{const f=()=>{c.classList.toggle('flip');c.classList.add('seen');seen.add(+c.dataset.i);sfx.star();upd()};c.onclick=f;c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}}});upd();
+$('#go').onclick=()=>{S.learned[w]=1;save();toast('Games unlocked! 🎮');world(w,'play')}}
+else document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>play(w,+b.dataset.a))}
+function play(w,a){const ac=W[w].acts[a],items=ac.items.map(x=>Object.assign({},x));engine({items,title:ac.t,kind:ac.k,back:()=>world(w,'play'),onEnd:r=>{const first=!S.done[w+'-'+a];if(first){S.done[w+'-'+a]=1;S.stars+=r.sc>=3?2:1;sfx.star()}let bonus='';if(first&&worldDone(w)){S.stars+=3;unlock('w'+w);confetti();bonus='<p><b>🌟 World complete! +3 bonus stars and a new reward!</b></p>'}save();
+app(`<div class="card" style="text-align:center">${mascot('cheer')}<h1>${r.sc}/${r.n}</h1><h2>${rnd(CHEER)}</h2>${first?'<p>⭐ Stars earned!</p>':''}${bonus}${missList(r.miss)}<button class="btn" id="rt">Play again</button> <button class="btn lv" id="bk2">Back to activities</button></div>`);$('#rt').onclick=()=>play(w,a);$('#bk2').onclick=()=>world(w,'play')}})}
+const missList=m=>m.length?`<div style="text-align:left"><h3>Let’s review</h3>${m.map(x=>`<div class="fb bad">${x.t}<br>${x.e}</div>`).join('')}</div>`:'';
+function maker(t){const items=gen(t,5);engine({items,title:'Question Maker',kind:'mc',back:home,onEnd:r=>app(`<div class="card" style="text-align:center">${mascot('cheer')}<h1>${r.sc}/${r.n}</h1><h2>${rnd(CHEER)}</h2>${missList(r.miss)}<button class="btn" id="rt">New questions</button> <button class="btn ghost" id="hm">Home</button></div>`)||($('#rt').onclick=()=>maker(t),$('#hm').onclick=home)})}
+function ultimate(){app(`<div class="card" style="text-align:center">${mascot()}<h1>Stitch’s Ultimate Grammar Challenge!</h1><p>20 mixed questions. They get harder as you go.</p><label><input type="checkbox" id="tmr"> Show a timer</label><br><br><button class="btn gr" id="st">Start! 🚀</button> <button class="btn ghost" id="hm">Home</button></div>`);$('#hm').onclick=home;
+$('#st').onclick=()=>{const pick=(w,nm,nb)=>{const m=W[w].acts.filter(a=>a.k!=='build').flatMap(a=>a.items),b=W[w].acts.filter(a=>a.k==='build').flatMap(a=>a.items);return shuf(m).slice(0,nm).concat(shuf(b).slice(0,nb)).map(x=>Object.assign({},x))};
+const items=[...pick(0,5,2),...pick(1,5,2),...pick(2,4,2)];const timer=$('#tmr').checked;
+engine({items,title:'Ultimate Challenge',kind:'mc',timer,back:home,onEnd:r=>{const s=r.sc,b=s>=18?'Grammar Champion! 👑':s>=15?'Grammar Superstar! ⭐':s>=10?'Great Progress! 🌈':'Keep Practising! 💪';S.ult=Math.max(S.ult,s);S.stars+=s>=10?3:1;unlock('ult');if(s>=18)unlock('champ');save();if(s>=10)confetti();
+app(`<div class="card" style="text-align:center">${mascot(s>=10?'cheer':'')}<h1>${s}/20</h1><h2>${b}</h2><p>${Math.round(s/20*100)}% · ✅ ${s} correct · ❌ ${20-s} incorrect${timer?' · ⏱ '+Math.floor(r.secs/60)+':'+String(r.secs%60).padStart(2,'0'):''}</p>${missList(r.miss)}<button class="btn gr" id="rt">Try again</button> <button class="btn ghost" id="hm">Home</button></div>`);$('#rt').onclick=ultimate;$('#hm').onclick=home}})}}
+home();
+</script>
+</body>
+</html>
